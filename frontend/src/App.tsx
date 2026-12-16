@@ -20,7 +20,6 @@ import {
   useParams,
 } from "react-router-dom";
 import { Sidebar, useSidebar } from "@cloudflare/kumo/components/sidebar";
-import { CloudflareLogo } from "@cloudflare/kumo/components/cloudflare-logo";
 import { Button, LinkButton } from "@cloudflare/kumo/components/button";
 import { Banner } from "@cloudflare/kumo/components/banner";
 import { ContainersIcon } from "./components/icons/ContainersIcon";

@@ -204,7 +204,7 @@ function AppShell() {
       <Sidebar>
         <Sidebar.Header>
           <div className="sidebar-account">
-            <CloudflareLogo variant="glyph" />
+            <img src="/logo.svg" alt="" width={24} height={24} />
             <span className="sidebar-account-name">
               Cloudflare Claude Agents
             </span>

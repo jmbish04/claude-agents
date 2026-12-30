@@ -294,7 +294,12 @@ export class Sandbox extends SandboxBase<Env> {
     }
     const promise = (async () => {
       try {
-        await this.start(envVars ? { envVars } : undefined);
+        // start() replaces this.envVars instead of merging. Keep the SDK's
+        // SANDBOX_INTERCEPT_HTTPS flag, or the runtime never trusts the
+        // interception CA and every HTTPS call in the container fails.
+        await this.start(
+          envVars ? { envVars: { ...this.envVars, ...envVars } } : undefined,
+        );
       } catch (error) {
         console.error(
           `[sandbox] start() failed during ensureStarted: ${toErrorMessage(error)}`,

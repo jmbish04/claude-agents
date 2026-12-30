@@ -34,6 +34,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # the session's agent skills and mounts them under `/workspace/skills/<name>/`
 # before any tool runs (see the 0512 self-hosted integration guide).
 # ---------------------------------------------------------------------------
+ARG TARGETARCH
 ARG ANT_VERSION=1.9.0
 RUN if [ "$TARGETARCH" = "arm64" ]; then \
       ARCH=arm64; SHA=d817a9c5af6de79caf86d7cd92b2458cbb869e469f579813b35ce224d4d89a51; \

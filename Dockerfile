@@ -34,12 +34,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # the session's agent skills and mounts them under `/workspace/skills/<name>/`
 # before any tool runs (see the 0512 self-hosted integration guide).
 # ---------------------------------------------------------------------------
-ARG ANT_SHA=0058203228b4165d10d29ba225b8ff3053f6ac83
-ADD https://app.stainless.com/pkg/s/anthropic-cli/${ANT_SHA}/dist.zip /tmp/ant.zip
-
-RUN DIR=$([ "$TARGETARCH" = "arm64" ] && echo linux_linux_arm64_v8.0 || echo linux_linux_amd64_v1) \
- && unzip -oj /tmp/ant.zip "${DIR}/ant" -d /usr/local/bin \
- && chmod +x /usr/local/bin/ant && rm /tmp/ant.zip
+ARG TARGETARCH
+ARG ANT_VERSION=1.9.0
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+      ARCH=arm64; SHA=d817a9c5af6de79caf86d7cd92b2458cbb869e469f579813b35ce224d4d89a51; \
+    else \
+      ARCH=amd64; SHA=7a7fa1275bea799aae9e6287ef22011a6cb2c5e0fd608492c26b17bcca0d48d9; \
+    fi \
+ && curl -fsSL -o /tmp/ant.tar.gz "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
+ && echo "${SHA}  /tmp/ant.tar.gz" | sha256sum -c - \
+ && tar -xzf /tmp/ant.tar.gz -C /usr/local/bin ant \
+ && chmod +x /usr/local/bin/ant && rm /tmp/ant.tar.gz
 
 WORKDIR /workspace
 RUN mkdir -p /workspace
